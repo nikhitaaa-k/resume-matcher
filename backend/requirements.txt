@@ -1,0 +1,10 @@
+pymupdf
+sentence-transformers
+scikit-learn
+pandas
+numpy
+fastapi
+uvicorn
+python-multipart
+streamlit
+pytest
