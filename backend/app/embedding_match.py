@@ -10,18 +10,27 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 NOISE_WORDS = [
     "pay:", "per month", "salary", "working days", "timings", "location",
     "duration", "hr@", "submit your resume", "application process",
-    "application question", "comfortable",
+    "application question", "comfortable", "opportunit", "benefits",
 ]
 
 
+def is_header(line):
+    """Section titles like 'Key Responsibilities:' or '2. AI Research and Tool Evaluation'."""
+    if line.endswith(":"):
+        return True
+    return bool(re.match(r"^\d+\.\s", line)) and len(line) < 60
+
+
 def split_chunks(text, min_len=25, drop_noise=False):
-    """Split text into lines, drop very short ones, optionally drop logistics lines."""
+    """Split text into lines, drop very short ones, optionally drop logistics, headers and benefits."""
     parts = re.split(r"\n+", text)
     chunks = [p.strip() for p in parts if len(p.strip()) >= min_len]
     if drop_noise:
         chunks = [
             c for c in chunks
-            if not c.endswith("?") and not any(w in c.lower() for w in NOISE_WORDS)
+            if not c.endswith("?")
+            and not is_header(c)
+            and not any(w in c.lower() for w in NOISE_WORDS)
         ]
     return chunks
 
