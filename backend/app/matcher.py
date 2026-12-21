@@ -4,8 +4,8 @@ from skills import load_text
 from keyword_match import keyword_match
 from embedding_match import embedding_match
 
-# Starting guesses: we will tune these during evaluation
-EVIDENCE_THRESHOLD = 0.35   # a job line counts as "covered" at or above this similarity
+# Chosen from eval/tune.py: 0.35 performed worst, 0.40 held up on both test sets
+EVIDENCE_THRESHOLD = 0.40   # a job line counts as "covered" at or above this similarity
 KEYWORD_WEIGHT = 0.4
 EMBEDDING_WEIGHT = 0.6
 
